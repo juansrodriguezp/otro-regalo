@@ -4,88 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Otro regalo para ti</title>
-<meta name="claude:search" content="Una página de regalo romántica que se recorre haciendo scroll, pantalla por pantalla, al estilo de un resumen anual de música. Cada pantalla tiene colores intensos, texto grande y fotos tipo polaroid. La última muestra una playlist dedicada con su número de canciones y un botón para abrirla.">
+<meta name="claude:search" content="Una página de regalo romántica que se recorre haciendo scroll, pantalla por pantalla, al estilo de un resumen anual de música. Cada pantalla tiene colores intensos, texto grande y fotos tipo polaroid, con un contador de días juntos. Al final muestra una playlist dedicada con su número de canciones y un botón para abrirla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#b3122b;--sage:#a9b98f;--sky:#2f6fd6;--cream:#fff4e6;--ink:#1a0d10;--green:#1ed760}
+:root{--red:#b3122b;--sage:#a9b98f;--sky:#2f6fd6;--navy:#0f1d40;--cream:#fff4e6;--ink:#1a0d10;--green:#1ed760}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{font:17px/1.5 "DM Sans",system-ui,sans-serif;background:var(--ink);color:var(--cream);overflow:hidden}
 main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
-section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;padding:72px 22px 56px}
-.s1{background:var(--red)}
-.s2{background:var(--sage);color:var(--ink)}
-.s3{background:var(--sky)}
-h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(30px,6.4vw,64px);max-width:15ch}
-h2{font-size:clamp(26px,5vw,52px);max-width:17ch}
-.txt{position:relative;z-index:2;width:min(1000px,100%)}
+section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;padding:72px 22px 64px}
+.c-red{background:var(--red)}
+.c-cream{background:var(--cream);color:var(--ink)}
+.c-sage{background:var(--sage);color:var(--ink)}
+.c-navy{background:var(--navy)}
+.c-sky{background:var(--sky)}
+.c-ink{background:var(--ink)}
+h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,62px)}
+h2{font-size:clamp(25px,4.4vw,48px)}
+p{font-size:clamp(18px,2.2vw,24px);font-weight:500;margin:0;max-width:34ch}
+.txt{position:relative;z-index:2;width:min(780px,54vw);display:grid;gap:.6em;justify-items:center;text-align:center}
+.txt>*{max-width:20ch}
+.txt>p{max-width:34ch}
 .q{color:#ffd1d9}
-.s2 .q{color:var(--red)}
-.hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;font-size:14px;font-weight:500;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:8px 14px}
+.c-cream .q,.c-sage .q{color:var(--red)}
+.big{display:block;font-size:clamp(72px,14vw,170px);line-height:.92;letter-spacing:-.03em;max-width:none}
+.date{font-size:clamp(38px,7vw,88px);color:var(--red);max-width:12ch}
+.small{font-size:clamp(20px,3vw,32px)}
+.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;font-size:14px;font-weight:500;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:8px 14px}
 .hint svg{animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
 /* polaroids */
-.pol{position:absolute;z-index:1;background:#fff;padding:8px 8px 30px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:clamp(110px,15vw,210px);transform:rotate(var(--r)) translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.pol{position:absolute;z-index:1;margin:0;background:#fff;padding:8px 8px 30px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:clamp(110px,13vw,200px);transform:rotate(var(--r,0deg)) translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
 .pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.on .pol{opacity:1;transform:rotate(var(--r))}
-.on .pol:nth-of-type(2){transition-delay:.12s}
-.on .pol:nth-of-type(3){transition-delay:.24s}
+.on .pol{opacity:1;transform:rotate(var(--r,0deg))}
+.on .pol+.pol{transition-delay:.12s}
+.on .pol+.pol+.pol{transition-delay:.24s}
+.tl{top:6%;left:3%;--r:-7deg}
+.tr{top:7%;right:4%;--r:7deg}
+.bl{bottom:6%;left:3%;--r:-8deg}
+.br{bottom:7%;right:4%;--r:6deg}
+.s1 .xc{bottom:8%;right:5%;--r:4deg}
 
 /* text reveal */
 .txt>*{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .on .txt>*{opacity:1;transform:none}
 .on .txt>*:nth-child(2){transition-delay:.25s}
 .on .txt>*:nth-child(3){transition-delay:.45s}
-.on .txt>*:nth-child(4){transition-delay:.6s}
+.on .txt>*:nth-child(4){transition-delay:.65s}
 
-/* layout of photos per slide */
-.s1 .a{--r:-8deg;top:6%;left:4%}
-.s1 .b{--r:7deg;top:8%;right:5%}
-.s1 .c{--r:4deg;bottom:8%;right:9%}
-.s1 .txt{text-align:center;display:grid;justify-items:center;width:min(820px,58vw)}
-.s2 .a{--r:6deg;top:7%;right:5%}
-.s2 .b{--r:-6deg;bottom:7%;right:17%}
-.s2 .c{--r:-9deg;bottom:5%;left:3%}
-.s2 .txt{width:min(820px,56vw);margin-right:22vw}
-.s3 .a{--r:-7deg;bottom:5%;left:2%}
-.s3 .b{--r:8deg;top:6%;right:2%}
-.s3 .txt{width:min(900px,70vw)}
-@media (max-width:1250px){.s3 .pol{display:none}.s3 .txt{width:min(1000px,100%)}}
-
-/* playlist slide */
-.s3 .txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
-.num{font-family:Unbounded,system-ui,sans-serif;font-weight:800;font-size:clamp(84px,17vw,190px);line-height:.9;color:#fff;display:block;margin:.08em 0 .06em;letter-spacing:-.03em}
-.s3 h2{max-width:20ch;font-size:clamp(22px,3.6vw,40px)}
-.player{display:grid;gap:14px}
-.player iframe{width:100%;height:380px;border:0;border-radius:14px;background:rgba(0,0,0,.2)}
-.card{display:none;background:rgba(0,0,0,.25);border-radius:14px;padding:20px;font-size:15px}
+/* player */
+.player{position:relative;z-index:2;width:min(560px,100%);display:grid;gap:16px}
+.player iframe{width:100%;height:min(460px,62dvh);border:0;border-radius:14px;background:rgba(255,255,255,.06)}
+.card{display:none;background:rgba(255,255,255,.08);border-radius:14px;padding:20px;font-size:15px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--green);color:#0b0b0b;font-weight:700;text-decoration:none;font-size:17px;transition:transform .15s}
 .btn:hover{transform:scale(1.04)}
-.btn:focus-visible,.hint:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn:focus-visible,.hint:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 /* progress (Wrapped-like) */
-.bars{position:fixed;top:14px;left:16px;right:16px;z-index:10;display:flex;gap:6px;pointer-events:none}
+.bars{position:fixed;top:14px;left:16px;right:16px;z-index:10;display:flex;gap:5px;pointer-events:none;mix-blend-mode:difference}
 .bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
 .bars i b{display:block;height:100%;width:0;background:#fff;transition:width .5s}
 .bars i.done b{width:100%}
 
 @media (max-width:760px){
-  section{padding:56px 18px 64px}
+  section{padding:52px 18px 64px}
+  .txt{width:100%}
   .pol{width:clamp(96px,31vw,150px);padding:6px 6px 22px}
-  .s1 .a{top:6%;left:-2%}.s1 .b{top:8%;right:-2%}.s1 .c{top:21%;bottom:auto;right:auto;left:32%}
-  .s1 .txt,.s2 .txt{width:100%;margin:0}
+  .tl{top:6%;left:-2%}.tr{top:7%;right:-2%}.bl{bottom:7%;left:-3%}.br{bottom:8%;right:-2%}
+  .s1 .xc{top:20%;bottom:auto;right:auto;left:32%}
   .s1 .txt{margin-top:34vh}
-  .s2 .a{top:6%;right:-3%}.s2 .b{bottom:6%;right:6%}.s2 .c{bottom:8%;left:-3%}
-  .s2 .txt{margin-bottom:12vh}
-  .s3{place-items:start center;padding-top:44px;overflow-y:auto}
-  .s3 .txt{grid-template-columns:minmax(0,1fr);gap:18px}
-  .s3 .pol{display:none}
-  .num{font-size:clamp(78px,26vw,130px)}
-  .player iframe{height:232px}
+  .s4 .txt{margin-bottom:24vh}
+  .s5 .pol.br{bottom:9%}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -94,61 +87,91 @@ h2{font-size:clamp(26px,5vw,52px);max-width:17ch}
 </style>
 </head>
 <body>
-<div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="bars" aria-hidden="true"></div>
 <main id="main">
-  <section class="s1" id="si">
-    <figure class="pol a" style="margin:0"><img src="fotos/01.jpg" alt=""></figure>
-    <figure class="pol b" style="margin:0"><img src="fotos/02.jpg" alt=""></figure>
-    <figure class="pol c" style="margin:0"><img src="fotos/03.jpg" alt=""></figure>
+
+  <section class="s1 c-red">
+    <figure class="pol tl"><img src="fotos/01.jpg" alt=""></figure>
+    <figure class="pol tr"><img src="fotos/02.jpg" alt=""></figure>
+    <figure class="pol xc"><img src="fotos/05.jpg" alt=""></figure>
     <div class="txt">
-      <h1>Si estás acá es porque me dijiste que <span class="q">“sí”</span> y te quiero entregar otro regalo</h1>
+      <h1>Si estás aquí es porque me dijiste que <span class="q">SÍ</span> y quiero darte otro detalle</h1>
     </div>
-    <button class="hint" data-next="canciones" aria-label="Siguiente">Desliza
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
   </section>
 
-  <section class="s2" id="canciones">
-    <figure class="pol a" style="margin:0"><img src="fotos/04.jpg" alt=""></figure>
-    <figure class="pol b" style="margin:0"><img src="fotos/05.jpg" alt=""></figure>
-    <figure class="pol c" style="margin:0"><img src="fotos/06.jpg" alt=""></figure>
+  <section class="s2 c-cream">
+    <figure class="pol tr"><img src="fotos/04.jpg" alt=""></figure>
+    <figure class="pol bl"><img src="fotos/06.jpg" alt=""></figure>
     <div class="txt">
-      <h2>Un día me dijiste que casi no te habían dedicado canciones,</h2>
-      <h2 style="margin-top:.6em">y yo no pienso perder <span class="q">esa oportunidad</span></h2>
+      <h2>Esta historia se oficializa el</h2>
+      <span class="big date">23 de enero del 2026…</span>
     </div>
-    <button class="hint" data-next="playlist" aria-label="Siguiente">Desliza
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
   </section>
 
-  <section class="s3" id="playlist">
-    <figure class="pol a" style="margin:0"><img src="fotos/07.jpg" alt=""></figure>
-    <figure class="pol b" style="margin:0"><img src="fotos/08.jpg" alt=""></figure>
+  <section class="s3 c-sage">
     <div class="txt">
-      <div>
-        <h2>Así que me tomé la libertad de crear una playlist donde te dedico</h2>
-        <span class="num" id="num">35</span>
-        <h2>canciones</h2>
-      </div>
-      <div class="player">
-        <iframe id="embed" title="Playlist en Spotify" src="https://open.spotify.com/embed/playlist/4vbS1cWPR4y3TcwBOeyE1Y?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <div class="card" id="card">Aquí aparece la playlist con todas sus canciones cuando abres la página desde su link.</div>
-        <a class="btn" href="https://open.spotify.com/playlist/4vbS1cWPR4y3TcwBOeyE1Y" target="_blank" rel="noopener">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0b0b0b"/><path d="M6.5 9.3c3.7-1.1 8-.8 11 .9M7 12.4c3-.9 6.6-.6 9.2.8M7.6 15.3c2.4-.6 5-.4 7.2.7" stroke="#1ed760" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
-          Abrir en Spotify
-        </a>
-      </div>
+      <h2 class="small">Pero yo llevo siendo el hombre más feliz del mundo</h2>
+      <span class="big" id="dias" data-desde="2026-11-18">0</span>
+      <h2 class="small">días</h2>
+      <p>Porque un <span class="q">18 de noviembre</span> me decidí por ti y tú por mí.</p>
     </div>
   </section>
+
+  <section class="s4 c-navy">
+    <figure class="pol br"><img src="fotos/03.jpg" alt=""></figure>
+    <div class="txt">
+      <h2>Algunas veces la distancia me impedirá abrazarte,</h2>
+      <h2>pero nunca me impedirá hacerte sentir <span class="q">lo mucho que te amo.</span></h2>
+    </div>
+  </section>
+
+  <section class="s5 c-sky">
+    <figure class="pol tl"><img src="fotos/07.jpg" alt=""></figure>
+    <figure class="pol br"><img src="fotos/08.jpg" alt=""></figure>
+    <div class="txt">
+      <h2>Un día me dijiste que muy pocas veces te habían dedicado una canción.</h2>
+      <h2>Y yo no pienso desaprovechar <span class="q">esa oportunidad…</span></h2>
+    </div>
+  </section>
+
+  <section class="s6 c-red">
+    <div class="txt">
+      <h2 class="small">Así que me tomé la libertad de crear una playlist donde te dedico</h2>
+      <span class="big" id="num">35</span>
+      <h2 class="small">canciones</h2>
+      <p>Escúchala cuando me extrañes, cuando estés feliz o cuando estés enojada… así me sentirás cerca siempre.</p>
+    </div>
+  </section>
+
+  <section class="s7 c-ink">
+    <div class="player">
+      <iframe id="embed" title="Playlist en Spotify" src="https://open.spotify.com/embed/playlist/4vbS1cWPR4y3TcwBOeyE1Y?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="card" id="card">Aquí aparece la playlist con todas sus canciones cuando abres la página desde su link.</div>
+      <a class="btn" href="https://open.spotify.com/playlist/4vbS1cWPR4y3TcwBOeyE1Y" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0b0b0b"/><path d="M6.5 9.3c3.7-1.1 8-.8 11 .9M7 12.4c3-.9 6.6-.6 9.2.8M7.6 15.3c2.4-.6 5-.4 7.2.7" stroke="#1ed760" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+        Abrir en Spotify
+      </a>
+    </div>
+  </section>
+
 </main>
 <script>
 {
   const main = document.getElementById('main');
   const secs = [...document.querySelectorAll('section')];
-  const bars = [...document.querySelectorAll('.bars i')];
-  const numEl = document.getElementById('num');
-  let total = parseInt(numEl.textContent, 10) || 0;
-  let counted = false;
+  const barsBox = document.querySelector('.bars');
+  barsBox.innerHTML = secs.map(() => '<i><b></b></i>').join('');
+  const bars = [...barsBox.children];
+
+  // "Desliza" hint on every screen except the last
+  secs.slice(0, -1).forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'hint';
+    b.setAttribute('aria-label', 'Siguiente');
+    b.innerHTML = 'Desliza<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+    b.addEventListener('click', () => secs[i + 1].scrollIntoView({behavior: 'smooth'}));
+    s.appendChild(b);
+  });
 
   // Inside the claude.ai preview, outside players are blocked: show a note instead
   if (/claude/.test(location.hostname)) {
@@ -156,20 +179,27 @@ h2{font-size:clamp(26px,5vw,52px);max-width:17ch}
     document.getElementById('card').style.display = 'block';
   }
 
+  // Days since the start date (local time, counting calendar days)
+  const diasEl = document.getElementById('dias');
+  const [y, m, d] = diasEl.dataset.desde.split('-').map(Number);
+  const now = new Date();
+  const dias = Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 864e5));
+
   // Song count: songs.json is refreshed automatically from Spotify
+  const numEl = document.getElementById('num');
+  let canciones = parseInt(numEl.textContent, 10) || 0;
   fetch('songs.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && Number.isFinite(d.count) && d.count > 0) { total = d.count; if (counted) numEl.textContent = total; } })
+    .then(j => { if (j && Number.isFinite(j.count) && j.count > 0) { canciones = j.count; if (numEl.dataset.done) numEl.textContent = canciones; } })
     .catch(() => {});
 
-  const countUp = () => {
-    counted = true;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { numEl.textContent = total; return; }
+  const countUp = (el, total) => {
+    el.dataset.done = 1;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = total(); return; }
     const t0 = performance.now(), dur = 1400;
-    const step = now => {
-      const p = Math.min(1, (now - t0) / dur);
-      numEl.textContent = Math.round(total * (1 - (1 - p) ** 3));
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(total() * (1 - (1 - p) ** 3));
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -181,21 +211,18 @@ h2{font-size:clamp(26px,5vw,52px);max-width:17ch}
       e.target.classList.add('on');
       const i = secs.indexOf(e.target);
       bars.forEach((b, j) => b.classList.toggle('done', j <= i));
-      if (e.target.id === 'playlist' && !counted) countUp();
+      if (e.target.contains(diasEl) && !diasEl.dataset.done) countUp(diasEl, () => dias);
+      if (e.target.contains(numEl) && !numEl.dataset.done) countUp(numEl, () => canciones);
     });
   }, {threshold: .55});
   secs.forEach(s => io.observe(s));
-
-  document.querySelectorAll('.hint').forEach(b =>
-    b.addEventListener('click', () => document.getElementById(b.dataset.next).scrollIntoView({behavior: 'smooth'})));
 
   addEventListener('keydown', e => {
     if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(e.key)) return;
     const i = Math.round(main.scrollTop / main.clientHeight);
     const dir = (e.key === 'ArrowUp' || e.key === 'PageUp') ? -1 : 1;
-    const t = secs[Math.max(0, Math.min(secs.length - 1, i + dir))];
     e.preventDefault();
-    t.scrollIntoView({behavior: 'smooth'});
+    secs[Math.max(0, Math.min(secs.length - 1, i + dir))].scrollIntoView({behavior: 'smooth'});
   });
 }
 </script>
